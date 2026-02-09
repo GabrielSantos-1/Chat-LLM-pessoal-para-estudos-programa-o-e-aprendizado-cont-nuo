@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>ChatLLM — Gemini Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <script src="marked.js"></script>
+</head>
+
+<body>
+
+<aside>
+  <button class="new-chat-btn" onclick="startNewChat()">
+    <span>+</span> Nova conversa
+  </button>
+  
+  <div class="sidebar-label">Recentes</div>
+  
+  <div id="history-list"></div>
+
+  <div class="sidebar-footer">
+    <button class="new-chat-btn secondary" onclick="startNewChat(true)">
+      Abrir em nova aba ↗
+    </button>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div class="brand">
+      <span>ChatLLM 3.0</span>
+      <span class="badge">Plano C</span>
+    </div>
+    <button class="icon-btn theme-toggle" onclick="toggleTheme()" title="Alternar Tema">🌓</button>
+  </header>
+
+  <div id="chat">
+    <div id="intro-screen">
+      <h1 class="gradient-text">Olá, Desenvolvedor</h1>
+      <p>Como posso ajudar no seu projeto hoje?</p>
+    </div>
+  </div>
+
+  <div class="input-wrapper">
+    <div id="image-preview">
+        <div class="remove-img" onclick="clearImage()">✕</div>
+        <img id="preview-img" src="" alt="Preview">
+    </div>
+
+    <div id="input-area">
+      <input type="file" id="file-input" style="display: none;" accept="image/*" onchange="handleFile(this)">
+      <button class="icon-btn" title="Anexar imagem" onclick="document.getElementById('file-input').click()">📎</button>
+      
+      <input
+        id="msg"
+        placeholder="Digite algo ou cole um print (Ctrl+V)..."
+        autocomplete="off"
+      />
+      <button id="send-btn" class="icon-btn" onclick="send()">➤</button>
+    </div>
+    
+    <footer>
+      O ChatLLM pode exibir informações incorretas. Analisando imagens com <b>GPT-4o Mini</b>.
+    </footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
