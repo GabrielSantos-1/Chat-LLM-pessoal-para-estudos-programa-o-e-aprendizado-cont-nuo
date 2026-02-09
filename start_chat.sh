@@ -71,3 +71,9 @@ trap cleanup SIGINT
 
 echo "Pressione CTRL+C para parar."
 wait
+
+
+
+# chmod +x start_chat.sh
+
+#./start_chat.sh
